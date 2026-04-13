@@ -1,5 +1,8 @@
 // types/index.ts
 
+// Color hex pattern - matches #RGB, #RRGGBB, #RRGGBBAA formats
+export type HexColor = string;
+
 export interface User {
   uid: string;
   email: string;
@@ -13,6 +16,7 @@ export interface Module {
 
 export interface GradeCategory {
   name: string;
+  /** Weight as a percentage (0-100) */
   weight: number;
 }
 
@@ -20,8 +24,10 @@ export interface Course {
   id: string;
   title: string;
   description: string;
-  color: string;
-  createdAt: Date;
+  /** Hex color code (e.g., #FF5733, #FFF) */
+  color: HexColor;
+  /** ISO 8601 date string */
+  createdAt: string;
   modules: Module[];
   gradeCategories: GradeCategory[];
 }
@@ -34,7 +40,8 @@ export interface Assignment {
   title: string;
   courseId: string;
   courseName?: string;
-  dueDate: Date;
+  /** ISO 8601 date string */
+  dueDate: string;
   type: AssignmentType;
   priority: Priority;
   submitted: boolean;
@@ -45,10 +52,13 @@ export interface Grade {
   assignmentId: string;
   assignmentTitle?: string;
   courseId: string;
+  /** Score (non-negative number) */
   score: number;
+  /** Maximum points (non-negative number) */
   maxPoints: number;
   category: string;
-  date: Date;
+  /** ISO 8601 date string */
+  date: string;
 }
 
 export type ThemeMode = 'light' | 'dark';
