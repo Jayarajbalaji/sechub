@@ -1,7 +1,7 @@
 // types/index.ts
 
-// Color hex pattern - matches #RGB, #RRGGBB, #RRGGBBAA formats
-export type HexColor = string;
+// Color hex pattern - template literal type for compile-time validation
+export type HexColor = `#${string}`;
 
 export interface User {
   uid: string;
