@@ -15,8 +15,8 @@ export default function Assignments() {
     const fetchAssignments = async () => {
       const q = query(collection(db, 'assignments'), where('userId', '==', user.uid));
       const snap = await getDocs(q);
-      const data = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      setAssignments(data.sort((a, b) => new Date(a.dueDate).getTime() - new Date(b.dueDate).getTime()));
+      const data = snap.docs.map(d => ({ id: d.id, ...d.data() })) as any[];
+      setAssignments(data.sort((a: any, b: any) => new Date(a.dueDate || 0).getTime() - new Date(b.dueDate || 0).getTime()));
     };
     fetchAssignments();
   }, [user]);
